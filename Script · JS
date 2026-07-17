@@ -1,0 +1,359 @@
+const GENRE_COLORS = {
+  "Fiction":   "#1F4B3F",
+  "Mystery":   "#3B2E2A",
+  "Romance":   "#9C3B2E",
+  "Sci-Fi":    "#2A3B5C",
+  "Poetry":    "#6E3B5C",
+  "Nonfiction":"#B08D3E",
+  "Academic":  "#2E4B6B",
+  "Self-Help": "#7A5230",
+};
+const BOOKS = [
+  { id:1, title:"The Quiet Ledger", author:"Naomi Ferrer", genre:"Fiction", price:18.00, tag:"Staff pick",
+    desc:"A ledger-keeper in a coastal town begins recording things no one asked her to track — grief, small kindnesses, the exact minute the tide turns. A quiet, devastating debut." },
+  { id:2, title:"Salt & Static", author:"Idris Vance", genre:"Sci-Fi", price:22.50, tag:"New",
+    desc:"On a terraformed moon where radios pick up voices from Earth decades late, a technician falls for a signal that shouldn't exist." },
+  { id:3, title:"A Room With No Door", author:"Priya Nathan", genre:"Mystery", price:16.00, tag:null,
+    desc:"A locked-room mystery set in a crumbling seaside hotel, where the detective trusts no one, least of all herself." },
+  { id:4, title:"Marrow Deep", author:"Colm Whitfield", genre:"Poetry", price:14.00, tag:"Staff pick",
+    desc:"A collection of short, unflinching poems about inheritance — of land, of silence, of the body." },
+  { id:5, title:"Everything I Owe You", author:"Mireille Dubosc", genre:"Romance", price:15.50, tag:null,
+    desc:"Two rival booksellers are forced to co-run a failing shop for a year. Neither of them planned on this." },
+  { id:6, title:"The Weight of Water", author:"Anders Kolm", genre:"Nonfiction", price:24.00, tag:"New",
+    desc:"A marine biologist's decade tracking a single pod of orcas becomes a meditation on memory and migration." },
+  { id:7, title:"Nine Nights in Varenna", author:"Elif Saraç", genre:"Fiction", price:19.00, tag:null,
+    desc:"A sprawling family gathers for a funeral that no one wants to admit is really a reckoning." },
+  { id:8, title:"Static Orbit", author:"Idris Vance", genre:"Sci-Fi", price:21.00, tag:null,
+    desc:"The sequel to Salt & Static. The signal has a name now, and it's asking for something back." },
+  { id:9, title:"The Cartographer's Daughter", author:"Bea Solheim", genre:"Mystery", price:17.50, tag:"Staff pick",
+    desc:"When her father's maps start predicting crimes before they happen, she has to decide whether to trust them." },
+  { id:10, title:"Low Tide Sonnets", author:"Colm Whitfield", genre:"Poetry", price:13.00, tag:null,
+    desc:"Fourteen-line poems written one per morning, one per low tide, over a single winter on the coast." },
+  { id:11, title:"How to Leave a Room", author:"Mireille Dubosc", genre:"Romance", price:16.50, tag:null,
+    desc:"A guide to exits, disguised as a love story about two people who keep almost missing each other." },
+  { id:12, title:"The Unfinished Atlas", author:"Anders Kolm", genre:"Nonfiction", price:26.00, tag:null,
+    desc:"An investigation into the places still left off official maps, and who benefits from the blank spaces." },
+  { id:13, title:"Science — Class 10", author:"NCERT", genre:"Academic", price:6.50, tag:"CBSE",
+    desc:"The official NCERT Science textbook for CBSE Class 10, covering Physics, Chemistry, and Biology as per the latest board syllabus." },
+  { id:14, title:"Mathematics — Class 10", author:"NCERT", genre:"Academic", price:6.00, tag:"CBSE",
+    desc:"The official NCERT Mathematics textbook for CBSE Class 10, with fully worked examples and chapter-end exercises." },
+  { id:15, title:"Together With Social Science — Class 10", author:"Rachna Sagar", genre:"Academic", price:9.50, tag:"Bestseller",
+    desc:"A CBSE-aligned guide for Class 10 Social Science with concept notes, map work, previous years' questions, and sample papers." },
+  { id:16, title:"Physics Part I & II — Class 12", author:"NCERT", genre:"Academic", price:8.00, tag:"CBSE",
+    desc:"The official NCERT Physics textbook for CBSE Class 12, in two parts, covering the complete board syllabus with NCERT exemplar problems." },
+  { id:17, title:"Chemistry — Class 12", author:"NCERT", genre:"Academic", price:7.50, tag:"CBSE",
+    desc:"The official NCERT Chemistry textbook for CBSE Class 12, spanning Physical, Organic, and Inorganic Chemistry." },
+  { id:18, title:"All In One Accountancy — Class 12", author:"Arihant Experts", genre:"Academic", price:11.00, tag:"New",
+    desc:"A complete CBSE Class 12 Accountancy reference with NCERT solutions, extra questions, and board-pattern sample papers." },
+  { id:19, title:"Mathematics — Class 9", author:"R.D. Sharma", genre:"Academic", price:12.50, tag:"Bestseller",
+    desc:"R.D. Sharma's Class 9 Mathematics with fully solved examples, graded exercises, and extra practice beyond the NCERT syllabus." },
+  { id:20, title:"Mathematics — Class 10", author:"R.D. Sharma", genre:"Academic", price:13.00, tag:"Bestseller",
+    desc:"R.D. Sharma's Class 10 Mathematics, a companion to the NCERT text with deeper problem sets for board exam practice." },
+  { id:21, title:"Mathematics — Class 11", author:"R.D. Sharma", genre:"Academic", price:14.50, tag:null,
+    desc:"R.D. Sharma's Class 11 Mathematics covering sets, functions, trigonometry, and calculus foundations, with solved illustrations throughout." },
+  { id:22, title:"Mathematics — Class 12", author:"R.D. Sharma", genre:"Academic", price:15.00, tag:"Bestseller",
+    desc:"R.D. Sharma's Class 12 Mathematics spanning calculus, algebra, vectors, and probability, widely used alongside NCERT for board and entrance prep." },
+  { id:23, title:"The Slow Yes", author:"Marguerite Tan", genre:"Self-Help", price:16.00, tag:"Staff pick",
+    desc:"A gentle case for deciding less impulsively — on careers, relationships, and everything in between — from a former crisis counselor." },
+  { id:24, title:"Small Repairs", author:"Desmond Achebe", genre:"Self-Help", price:14.50, tag:"Bestseller",
+    desc:"Forget total reinvention. A practical guide to the tiny, unglamorous fixes that actually hold a life together." },
+  { id:25, title:"Say It Plainly", author:"Renata Voss", genre:"Self-Help", price:15.50, tag:null,
+    desc:"A communication guide for people who freeze up in hard conversations, built around scripts you can actually use." },
+  { id:26, title:"The Discipline of Rest", author:"Femi Okoro", genre:"Self-Help", price:17.00, tag:"New",
+    desc:"An argument for treating recovery as seriously as ambition, from an endurance coach turned burnout researcher." },
+  { id:27, title:"Enough For Now", author:"Marguerite Tan", genre:"Self-Help", price:13.50, tag:null,
+    desc:"Short, unsentimental essays on contentment for people who suspect they're chasing the wrong finish line." },
+];
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+const money = (n) => `$${n.toFixed(2)}`;
+const initials = (title) => title;
+
+function coverStyle(genre){
+  const c = GENRE_COLORS[genre] || "#1F4B3F";
+  return `background: linear-gradient(160deg, ${c}, ${shade(c,-18)});`;
+}
+function shade(hex, percent){
+  const num = parseInt(hex.slice(1),16);
+  let r = (num>>16) + Math.round(255*percent/100);
+  let g = ((num>>8)&0xff) + Math.round(255*percent/100);
+  let b = (num&0xff) + Math.round(255*percent/100);
+  r = Math.min(255,Math.max(0,r)); g = Math.min(255,Math.max(0,g)); b = Math.min(255,Math.max(0,b));
+  return `#${(1<<24 | r<<16 | g<<8 | b).toString(16).slice(1)}`;
+}
+function addToCart(id, qty=1){
+  cart[id] = (cart[id]||0) + qty;
+  renderCart();
+  showToast(`Added “${BOOKS.find(b=>b.id===id).title}” to cart`);
+}
+function removeFromCart(id){
+  delete cart[id];
+  renderCart();
+}
+function changeQty(id, delta){
+  cart[id] = (cart[id]||0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+function cartTotal(){
+  return Object.entries(cart).reduce((sum,[id,qty])=>{
+    const book = BOOKS.find(b=>b.id===Number(id));
+    return sum + (book ? book.price*qty : 0);
+  },0);
+}
+function cartCount(){
+  return Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function renderCart(){
+  $("#cartCount").textContent = cartCount();
+  const container = $("#drawerItems");
+  const ids = Object.keys(cart);
+  if(ids.length === 0){
+    container.innerHTML = `<p class="drawer-empty">Your cart is empty. Go pull a book off the shelf.</p>`;
+  } else {
+    container.innerHTML = ids.map(id=>{
+      const book = BOOKS.find(b=>b.id===Number(id));
+      const qty = cart[id];
+      return `
+        <div class="drawer-item">
+          <div class="drawer-item-cover" style="${coverStyle(book.genre)}">${book.title.split(' ').slice(0,3).join(' ')}</div>
+          <div>
+            <div class="drawer-item-title">${book.title}</div>
+            <div class="drawer-item-author">${book.author}</div>
+            <div class="drawer-item-qty">
+              <button type="button" data-action="dec" data-id="${book.id}" aria-label="Decrease quantity">−</button>
+              <span>${qty}</span>
+              <button type="button" data-action="inc" data-id="${book.id}" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="drawer-item-price">${money(book.price*qty)}</div>
+          <button class="drawer-item-remove" data-action="remove" data-id="${book.id}">Remove</button>
+        </div>`;
+    }).join("");
+  }
+  $("#drawerTotal").textContent = money(cartTotal());
+}
+document.addEventListener("click", (e)=>{
+  const btn = e.target.closest("[data-action]");
+  if(!btn) return;
+  const id = Number(btn.dataset.id);
+  if(btn.dataset.action === "inc") changeQty(id, 1);
+  if(btn.dataset.action === "dec") changeQty(id, -1);
+  if(btn.dataset.action === "remove") removeFromCart(id);
+});
+let toastTimer;
+function showToast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove("show"), 2200);
+}
+function renderShelf(){
+  const shelf = $("#heroShelf");
+  const genres = Object.keys(GENRE_COLORS);
+  shelf.innerHTML = genres.map((g, i)=>{
+    const color = GENRE_COLORS[g];
+    const height = 78 + (i % 3) * 8;
+    return `<button class="spine" style="background:${color}; height:${height}%;" data-genre="${g}">
+      <span>${g}</span>
+    </button>`;
+  }).join("");
+  shelf.addEventListener("click",(e)=>{
+    const spine = e.target.closest(".spine");
+    if(!spine) return;
+    const genre = spine.dataset.genre;
+    document.querySelector('#catalog').scrollIntoView({behavior:"smooth"});
+    setTimeout(()=> setGenreFilter(genre), 350);
+  });
+}
+function renderFeatured(){
+  const grid = $("#featuredGrid");
+  const featured = BOOKS.filter(b=>b.tag).slice(0,4);
+  grid.innerHTML = featured.map(bookCardHTML).join("");
+}
+function bookCardHTML(book){
+  return `
+  <article class="book-card" data-id="${book.id}" tabindex="0">
+    <div class="cover" style="${coverStyle(book.genre)}">
+      ${book.tag ? `<span class="cover-tag">${book.tag}</span>` : ""}
+      <span class="cover-title">${book.title}</span>
+    </div>
+    <div class="book-info">
+      <div class="book-genre">${book.genre}</div>
+      <div class="book-title">${book.title}</div>
+      <div class="book-author">${book.author}</div>
+      <div class="book-price">${money(book.price)}</div>
+    </div>
+  </article>`;
+}
+function renderGenrePills(){
+  const row = $("#genreRow");
+  row.innerHTML = Object.keys(GENRE_COLORS).map(g=>
+    `<button class="genre-pill" data-genre="${g}">${g}</button>`
+  ).join("");
+  row.addEventListener("click",(e)=>{
+    const pill = e.target.closest(".genre-pill");
+    if(!pill) return;
+    document.querySelector('#catalog').scrollIntoView({behavior:"smooth"});
+    setTimeout(()=> setGenreFilter(pill.dataset.genre), 350);
+  });
+}
+let activeGenres = new Set();
+let priceFilter = "all";
+let sortMode = "featured";
+let searchTerm = "";
+function renderFilterGenres(){
+  const container = $("#filterGenres");
+  container.innerHTML = Object.keys(GENRE_COLORS).map(g=>`
+    <label class="filter-chip">
+      <input type="checkbox" value="${g}">
+      <span>${g}</span>
+    </label>`).join("");
+  container.addEventListener("change",(e)=>{
+    const cb = e.target;
+    if(cb.checked) activeGenres.add(cb.value); else activeGenres.delete(cb.value);
+    renderCatalog();
+  });
+}
+function setGenreFilter(genre){
+  activeGenres = new Set([genre]);
+  $$("#filterGenres input").forEach(cb=> cb.checked = cb.value === genre);
+  renderCatalog();
+}
+function passesFilters(book){
+  if(activeGenres.size && !activeGenres.has(book.genre)) return false;
+  if(priceFilter === "under15" && !(book.price < 15)) return false;
+  if(priceFilter === "15to22" && !(book.price >= 15 && book.price <= 22)) return false;
+  if(priceFilter === "over22" && !(book.price > 22)) return false;
+  if(searchTerm){
+    const hay = `${book.title} ${book.author} ${book.genre}`.toLowerCase();
+    if(!hay.includes(searchTerm.toLowerCase())) return false;
+  }
+  return true;
+}
+function sortBooks(list){
+  const arr = [...list];
+  if(sortMode === "priceLow") arr.sort((a,b)=>a.price-b.price);
+  else if(sortMode === "priceHigh") arr.sort((a,b)=>b.price-a.price);
+  else if(sortMode === "title") arr.sort((a,b)=>a.title.localeCompare(b.title));
+  return arr;
+}
+function renderCatalog(){
+  const filtered = sortBooks(BOOKS.filter(passesFilters));
+  $("#catalogGrid").innerHTML = filtered.length
+    ? filtered.map(bookCardHTML).join("")
+    : `<p style="grid-column:1/-1; color:var(--ink-soft); padding:2rem 0;">No books match those filters. Try widening your search.</p>`;
+  $("#resultCount").textContent = `${filtered.length} book${filtered.length===1?'':'s'}`;
+}
+document.addEventListener("click",(e)=>{
+  const card = e.target.closest(".book-card");
+  if(!card) return;
+  openQuickView(Number(card.dataset.id));
+});
+document.addEventListener("keydown",(e)=>{
+  if(e.key === "Enter" && document.activeElement.classList.contains("book-card")){
+    openQuickView(Number(document.activeElement.dataset.id));
+  }
+});
+let qvBookId = null;
+let qvQty = 1;
+function openQuickView(id){
+  const book = BOOKS.find(b=>b.id===id);
+  if(!book) return;
+  qvBookId = id;
+  qvQty = 1;
+  $("#qvCover").style.cssText = coverStyle(book.genre) + "display:flex;align-items:center;justify-content:center;position:relative;padding:2.4rem;";
+  $("#qvCover").innerHTML = `<span>${book.title}</span>`;
+  $("#qvGenre").textContent = book.genre;
+  $("#qvTitle").textContent = book.title;
+  $("#qvAuthor").textContent = `by ${book.author}`;
+  $("#qvPrice").textContent = money(book.price);
+  $("#qvDesc").textContent = book.desc;
+  $("#qtyValue").textContent = qvQty;
+  $("#modalOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeQuickView(){
+  $("#modalOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+$("#modalClose").addEventListener("click", closeQuickView);
+$("#modalOverlay").addEventListener("click",(e)=>{
+  if(e.target.id === "modalOverlay") closeQuickView();
+});
+$("#qtyMinus").addEventListener("click", ()=>{
+  qvQty = Math.max(1, qvQty-1);
+  $("#qtyValue").textContent = qvQty;
+});
+$("#qtyPlus").addEventListener("click", ()=>{
+  qvQty += 1;
+  $("#qtyValue").textContent = qvQty;
+});
+$("#qvAddBtn").addEventListener("click", ()=>{
+  addToCart(qvBookId, qvQty);
+  closeQuickView();
+});
+function openDrawer(){
+  $("#cartDrawer").classList.add("open");
+  $("#drawerOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeDrawer(){
+  $("#cartDrawer").classList.remove("open");
+  $("#drawerOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+$("#cartToggle").addEventListener("click", openDrawer);
+$("#cartClose").addEventListener("click", closeDrawer);
+$("#drawerOverlay").addEventListener("click", closeDrawer);
+$("#checkoutBtn").addEventListener("click", ()=>{
+  if(cartCount() === 0){ showToast("Your cart is empty"); return; }
+  showToast("This is a frontend demo — checkout isn't connected to a backend.");
+});
+$("#searchToggle").addEventListener("click", ()=>{
+  $("#searchBar").classList.add("open");
+  setTimeout(()=> $("#searchInput").focus(), 200);
+});
+$("#searchClose").addEventListener("click", ()=>{
+  $("#searchBar").classList.remove("open");
+});
+$("#searchInput").addEventListener("input",(e)=>{
+  searchTerm = e.target.value;
+  renderCatalog();
+  if(searchTerm) document.querySelector('#catalog').scrollIntoView({behavior:"smooth"});
+});
+$$('input[name="price"]').forEach(r=>{
+  r.addEventListener("change",(e)=>{
+    priceFilter = e.target.value;
+    renderCatalog();
+  });
+});
+$("#sortSelect").addEventListener("change",(e)=>{
+  sortMode = e.target.value;
+  renderCatalog();
+});
+$("#navToggle").addEventListener("click", ()=>{
+  const nav = $("#mainNav");
+  const open = nav.classList.toggle("open");
+  $("#navToggle").setAttribute("aria-expanded", open);
+});
+$$("#mainNav a").forEach(a=> a.addEventListener("click", ()=> $("#mainNav").classList.remove("open")));
+$("#newsletterForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+  $("#formNote").textContent = "Thanks — check your inbox for a confirmation email.";
+  e.target.reset();
+});
+document.addEventListener("keydown",(e)=>{
+  if(e.key === "Escape"){
+    closeQuickView();
+    closeDrawer();
+    $("#searchBar").classList.remove("open");
+  }
+});
+renderShelf();
+renderFeatured();
+renderGenrePills();
+renderFilterGenres();
+renderCatalog();
+renderCart();
